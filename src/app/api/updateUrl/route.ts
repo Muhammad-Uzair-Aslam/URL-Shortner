@@ -5,7 +5,7 @@ import { authOptions } from "@/lib/auth";
 
 export async function PATCH(req: Request) {
   try {
-    const body = await req.json() || {};
+    const body = (await req.json()) || {};
     const { id, originalUrl, isActive } = body;
 
     const session = await getServerSession(authOptions);
@@ -13,7 +13,12 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    if (!id || typeof id !== "string" || !originalUrl || typeof originalUrl !== "string") {
+    if (
+      !id ||
+      typeof id !== "string" ||
+      !originalUrl ||
+      typeof originalUrl !== "string"
+    ) {
       return NextResponse.json(
         { message: "Invalid or missing URL ID or original URL" },
         { status: 400 }
@@ -43,7 +48,8 @@ export async function PATCH(req: Request) {
     return NextResponse.json(
       {
         message: "An error occurred while updating the URL",
-        error: _error instanceof Error ? _error.message : "Unknown server error",
+        error:
+          _error instanceof Error ? _error.message : "Unknown server error",
       },
       { status: 500 }
     );

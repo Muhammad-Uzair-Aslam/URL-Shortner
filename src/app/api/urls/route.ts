@@ -14,7 +14,7 @@ export async function GET() {
       include: { visits: true },
     });
     return NextResponse.json(urls);
-  } catch  {
+  } catch {
     return NextResponse.json(
       { error: "Something went wrong" },
       { status: 500 }

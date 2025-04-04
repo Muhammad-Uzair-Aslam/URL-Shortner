@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth"
+import { authOptions } from "@/lib/auth";
 import { Prisma } from "@prisma/client";
 
 export async function DELETE(req: Request) {
@@ -38,11 +38,11 @@ export async function DELETE(req: Request) {
       { status: 200 }
     );
   } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2025") {
-      return NextResponse.json(
-        { message: "URL not found" },
-        { status: 404 }
-      );
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2025"
+    ) {
+      return NextResponse.json({ message: "URL not found" }, { status: 404 });
     }
 
     if (error instanceof Error) {

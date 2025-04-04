@@ -5,7 +5,8 @@ export async function middleware(request: NextRequest) {
   let authToken = request.cookies.get("next-auth.session-token");
   if (!authToken) {
     authToken = request.cookies.get("__Secure-next-auth.session-token");
-  }  const isPublicPath = ["/", "/signin", "/signup", "/password/forget"].includes(
+  }
+  const isPublicPath = ["/", "/signin", "/signup", "/password/forget"].includes(
     path
   );
   if (path.startsWith("/api/auth")) {

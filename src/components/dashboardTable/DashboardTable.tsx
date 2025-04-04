@@ -48,16 +48,18 @@ export default function DashboardTable() {
         </div>
       )}
       {error && <p className="text-center text-red-500">{error}</p>}
-      <div className="bg-[#0B101B] overflow-x-auto rounded-xl overflow-hidden">
+      <div className="bg-dark overflow-x-auto rounded-xl overflow-hidden">
         <table className="w-full">
-          <thead className="bg-[#0D1117]">
-            <tr className="text-[#C9CED6] text-center text-[15px] font-[700] border-b border-gray-800">
+          <thead className="bg-dark">
+            <tr className="text-softSilver] text-center text-[15px] font-[700] border-b border-gray-800">
               <th className="p-4">Short Link</th>
               <th className="p-4">Original Link</th>
               <th className="p-4">QR Code</th>
               <th className="p-4">Clicks</th>
               <th className="p-4 ">Status</th>
-              <th className="flex items-center justify-center p-7 md:p-4 gap-2">Date <FaSort size={13}/></th>
+              <th className="flex items-center justify-center p-7 md:p-4 gap-2">
+                Date <FaSort size={13} />
+              </th>
               <th className="p-4 ">Action</th>
             </tr>
           </thead>
@@ -72,7 +74,7 @@ export default function DashboardTable() {
               urls?.map((item) => (
                 <tr
                   key={item?.id || ""}
-                  className="border-b bg-[#1A2333] border-gray-800"
+                  className="border-b bg-deepNavy border-gray-800"
                 >
                   <td className="p-4">
                     <div className="flex items-center gap-2">
@@ -80,8 +82,8 @@ export default function DashboardTable() {
                         <>
                           <Link
                             href={`/${item?.shortCode || ""}`}
-                            className="text-gray-300 hover:text-blue-500 whitespace-nowrap overflow-hidden text-ellipsis"      
-                              onClick={(e) => {
+                            className="text-gray-300 hover:text-blue-500 whitespace-nowrap overflow-hidden text-ellipsis"
+                            onClick={(e) => {
                               e.preventDefault();
                               handleClick(item?.shortCode || "");
                             }}
@@ -196,16 +198,16 @@ export default function DashboardTable() {
                     ) : (
                       <span
                         className={`flex justify-center items-center px-2 py-1 rounded-full text-[14px] ${
-                          item?.isActive ? "text-[#1EB036]" : "text-[#B0901E]"
+                          item?.isActive ? "text-lightGreen" : "text-golden"
                         }`}
                       >
                         {item?.isActive ? "Active" : "Inactive"}
                         {item?.isActive ? (
-                          <div className="mx-2 p-3 rounded-[20px] bg-[#1EB03624] text-white">
+                          <div className="mx-2 p-3 rounded-[20px] bg-forestGreen/14 text-white">
                             <FaLink />
                           </div>
                         ) : (
-                          <div className="mx-2 p-3 rounded-[20px] bg-[#B0901E30]">
+                          <div className="mx-2 p-3 rounded-[20px] bg-goldenAmber/19">
                             <FaLinkSlash />
                           </div>
                         )}

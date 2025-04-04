@@ -17,7 +17,7 @@ export default function NotificationLoggedIn() {
     <div className="flex items-center ">
       <div className="relative ">
         <div
-          className="flex items-center  px-8 py-2 mx-w-[300px] bg-[#1A1F2E] border border-gray-500 rounded-[30px] cursor-pointer"
+          className="flex items-center  px-8 py-2 mx-w-[300px] bg-midnightSlate border border-gray-500 rounded-[30px] cursor-pointer"
           onClick={toggleDropdown}
         >
           <div className="flex flex-col ">
@@ -38,17 +38,17 @@ export default function NotificationLoggedIn() {
           </svg>
         </div>
         {isOpen && (
-          <div className="absolute left-0 bg-[#1A1F2E] rounded-lg shadow-xl ">
+          <div className="absolute left-0 bg-midnightSlate rounded-lg shadow-xl ">
             <Link
               href="/edit"
-              className="block px-4 py-2 text-white hover:bg-[#2A2F3E]"
+              className="block px-4 py-2 text-white hover:bg-lightSlate"
               onClick={() => setIsOpen(false)}
             >
               Edit URL
             </Link>
             <Link
               href="/profile"
-              className="block px-4 py-2 text-white hover:bg-[#2A2F3E]"
+              className="block px-4 py-2 text-white hover:bg-lightSlate"
               onClick={() => setIsOpen(false)}
             >
               Update Profile
@@ -59,10 +59,12 @@ export default function NotificationLoggedIn() {
         )}
       </div>
 
-      <button className="p-4 ml-3 bg-[#144EE3] rounded-[30px] relative hidden md:block shadow-lg">
+      <button className="p-4 ml-3 bg-electricBlue rounded-[30px] relative hidden md:block shadow-lg">
         <FaBell size={20} color="white" />
-        <span className="absolute top-2 right-3  text-white text-xs rounded-full">2</span>
-        </button>
+        <span className="absolute top-2 right-3  text-white text-xs rounded-full">
+          2
+        </span>
+      </button>
     </div>
   );
 }

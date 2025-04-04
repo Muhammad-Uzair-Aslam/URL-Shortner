@@ -23,7 +23,10 @@ export const authOptions: NextAuthOptions = {
         if (!user || !user.password) {
           throw new Error("User not found or no password set");
         }
-        const passwordMatch = await bcrypt.compare(credentials?.password, user?.password);
+        const passwordMatch = await bcrypt.compare(
+          credentials?.password,
+          user?.password
+        );
         if (!passwordMatch) {
           throw new Error("Invalid credentials");
         }
@@ -57,7 +60,7 @@ export const authOptions: NextAuthOptions = {
       }
       return token;
     },
-    async redirect({baseUrl}) {
+    async redirect({ baseUrl }) {
       return `${baseUrl}/dashboard`;
     },
   },

@@ -30,7 +30,7 @@ export default function TrialTable() {
           {remainingTrials > 0 ? remainingTrials : 0}
         </span>{" "}
         more links.{" "}
-        <Link href="./signup" className="text-[#144EE3]">
+        <Link href="./signup" className="text-lightBlue">
           Register Now
         </Link>{" "}
         to enjoy Unlimited usage <span className="text-gray-500">ⓘ</span>
@@ -46,20 +46,24 @@ export default function TrialTable() {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="text-gray-200 text-center bg-[#181E29]">
-                <th className="p-4">Short Link</th>
+                <tr className="text-gray-200 text-center bg-darkSlate">
+                  <th className="p-4">Short Link</th>
                   <th className="p-4">Original Link</th>
                   <th className="p-4">QR Code</th>
                   <th className="p-4">Clicks</th>
                   <th className="p-4">Status</th>
-                  <th className="flex items-center justify-center p-7 md:p-4 gap-2">Date <FaSort size={13}/></th>
-                  
+                  <th className="flex items-center justify-center p-7 md:p-4 gap-2">
+                    Date <FaSort size={13} />
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {trialUrls?.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-3 text-center text-gray-400">
+                    <td
+                      colSpan={6}
+                      className="px-4 py-3 text-center text-gray-400"
+                    >
                       No URLs found
                     </td>
                   </tr>
@@ -67,13 +71,14 @@ export default function TrialTable() {
                   trialUrls?.map((item) => (
                     <tr
                       key={item?.id || ""}
-                      className="bg-[#181E29] text-center mx-auto border-t border-gray-800"
+                      className="bg-darkSlate text-center mx-auto border-t border-gray-800"
                     >
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <Link
                             href={`/${item?.shortCode || ""}`}
-                            className="text-gray-300 hover:text-blue-500 whitespace-nowrap overflow-hidden text-ellipsis"                            onClick={(e) => {
+                            className="text-gray-300 hover:text-blue-500 whitespace-nowrap overflow-hidden text-ellipsis"
+                            onClick={(e) => {
                               e.preventDefault();
                               handleClick(item?.shortCode || "");
                             }}
@@ -129,16 +134,16 @@ export default function TrialTable() {
                       <td className="px-4 py-3">
                         <span
                           className={`flex justify-center items-center px-2 py-1 rounded-full text-[14px] ${
-                            item?.isActive ? "text-[#1EB036]" : "text-[#B0901E]"
+                            item?.isActive ? "text-lightGreen" : "text-golden"
                           }`}
                         >
                           {item?.isActive ? "Active" : "Inactive"}
                           {item?.isActive ? (
-                            <div className="mx-2 p-3 rounded-[20px] bg-[#1EB03624] text-white">
+                            <div className="mx-2 p-3 rounded-[20px] bg-forestGreen/14 text-white">
                               <FaLink />
                             </div>
                           ) : (
-                            <div className="mx-2 p-3 rounded-[20px] bg-[#B0901E30]">
+                            <div className="mx-2 p-3 rounded-[20px] bg-goldenAmber/19">
                               <FaLinkSlash />
                             </div>
                           )}

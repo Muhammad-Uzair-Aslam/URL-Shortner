@@ -37,7 +37,9 @@ export default function EditForm() {
         }}
       >
         <div className="space-y-4">
-          <div className={`bg-[${THEME_COLORS.BG_DARKEST}] border-2 border-[${THEME_COLORS.BORDER_SLUG}] rounded-[30px] p-1 py-2`}>
+          <div
+            className={`bg-[${THEME_COLORS.BG_DARKEST}] border-2 border-[${THEME_COLORS.BORDER_SLUG}] rounded-[30px] p-1 py-2`}
+          >
             <div className="flex items-center bg-transparent px-4 py-2">
               <Link className={`text-gray-400 mr-2`} size={20} />
               <input
@@ -50,7 +52,9 @@ export default function EditForm() {
               />
             </div>
           </div>
-          <div className={`bg-[${THEME_COLORS.BG_DARKEST}] rounded-[30px] p-1 flex border-2 border-[${THEME_COLORS.BORDER_SLUG}] w-[100%]`}>
+          <div
+            className={`bg-[${THEME_COLORS.BG_DARKEST}] rounded-[30px] p-1 flex border-2 border-[${THEME_COLORS.BORDER_SLUG}] w-[100%]`}
+          >
             <div className="flex items-center bg-transparent px-4 py-2 flex-1">
               <Link className={`text-gray-400 mr-2`} size={20} />
               <input
@@ -78,7 +82,7 @@ export default function EditForm() {
                 disabled={loading}
               >
                 <div className="flex justify-center">
-                  <FaArrowRight size={25} color={'white'} />
+                  <FaArrowRight size={25} color={"white"} />
                 </div>
               </button>
             </div>

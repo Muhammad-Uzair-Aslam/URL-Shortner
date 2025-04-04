@@ -43,7 +43,7 @@ export default function SignInForm() {
       <div className="text-gray-400 text-sm z-10 mb-5">
         <Link
           href="/password/forget"
-          className="text-[#0066FF] hover:underline"
+          className="text-lightBlue hover:underline"
         >
           Forgot your password?
         </Link>{" "}

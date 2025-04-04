@@ -22,7 +22,7 @@ export default function AutoPasteClipboard({
               onChange={handleToggle}
             />
             <span
-              className={`absolute inset-y-1 left-1 w-4 h-4 rounded-full bg-gray-600 peer-checked:bg-[#144EE3] peer-checked:left-7 transition-all duration-200`}
+              className={`absolute inset-y-1 left-1 w-4 h-4 rounded-full bg-gray-600 peer-checked:bg-electricBlue peer-checked:left-7 transition-all duration-200`}
             ></span>
           </div>
           Auto Paste to Clipboard

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useAppDispatch, useAppSelector } from "@/hooks/useReduxHook";
-import { fetchUrls, deleteUrl, updateUrl,  } from "@/redux/slices/urlSlice";
+import { fetchUrls, deleteUrl, updateUrl } from "@/redux/slices/urlSlice";
 import { Url } from "@/types/types";
 import { toast } from "react-toastify";
 export function useDashboardTable() {
@@ -38,40 +38,40 @@ export function useDashboardTable() {
 
   const handleShareQr = async (shortCode: string) => {
     const shareUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/${shortCode || ""}`;
-        try {
+    try {
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("2d");
       const svgString = new XMLSerializer().serializeToString(
         document.querySelector(`[data-qr-code="${shortCode}"]`) as SVGElement
       );
-      
+
       canvas.width = 300;
       canvas.height = 300;
-      
+
       const img = new Image();
       const blob = new Blob([svgString], { type: "image/svg+xml" });
       const url = URL.createObjectURL(blob);
-            await new Promise((resolve) => {
+      await new Promise((resolve) => {
         img.onload = resolve;
         img.src = url;
       });
-            context?.drawImage(img, 0, 0, 300, 300);
-            const imageBlob = await new Promise<Blob | null>((resolve) => {
+      context?.drawImage(img, 0, 0, 300, 300);
+      const imageBlob = await new Promise<Blob | null>((resolve) => {
         canvas.toBlob(resolve, "image/png");
       });
-      
+
       if (!imageBlob) {
         throw new Error("Failed to create image blob");
       }
-            const file = new File([imageBlob], `qrcode-${shortCode}.png`, { 
-        type: "image/png" 
+      const file = new File([imageBlob], `qrcode-${shortCode}.png`, {
+        type: "image/png",
       });
-            if (navigator?.share) {
+      if (navigator?.share) {
         await navigator.share({
           title: "Share QR Code",
           text: "Check out my short link with a QR code!",
           url: shareUrl,
-          files: [file]
+          files: [file],
         });
         toast.success("QR code shared successfully!");
       } else {
@@ -80,7 +80,7 @@ export function useDashboardTable() {
           "Web Share with files not supported. Short link copied to clipboard instead."
         );
       }
-            URL.revokeObjectURL(url);
+      URL.revokeObjectURL(url);
     } catch (err: unknown) {
       if ((err as Error)?.name !== "AbortError") {
         toast.error("Failed to share QR code");
@@ -94,7 +94,7 @@ export function useDashboardTable() {
       await dispatch(deleteUrl({ id })).unwrap();
       toast.success("URL deleted successfully");
       await dispatch(fetchUrls());
-    } catch{
+    } catch {
       toast.error((error as string) || "Failed to delete URL");
     }
   };
@@ -132,7 +132,7 @@ export function useDashboardTable() {
     }
   };
 
-  const handleClick = (shortCode:string) => {
+  const handleClick = (shortCode: string) => {
     window.open(`/${shortCode}?click=true`, "_blank");
   };
 

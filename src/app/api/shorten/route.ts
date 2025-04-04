@@ -8,7 +8,7 @@ import { authOptions } from "@/lib/auth";
 export async function POST(req: Request) {
   try {
     const { originalUrl, customSlug } = await req.json();
-    
+
     if (!originalUrl || typeof originalUrl !== "string") {
       return NextResponse.json(
         { error: "Valid original URL is required" },
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     }
 
     const session = await getServerSession(authOptions);
-    const cookieStore =await cookies();
+    const cookieStore = await cookies();
     const sessionId = cookieStore.get("trialSessionId")?.value || nanoid();
 
     const shortCode =
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
 
       return NextResponse.json(
         {
-          shortUrl: `${process.env.NEXT_PUBLIC_BASE_URL+"/"+shortCode}`,
+          shortUrl: `${process.env.NEXT_PUBLIC_BASE_URL + "/" + shortCode}`,
           url: shortUrl,
           message: "URL shortened successfully",
         },
@@ -83,7 +83,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json(
       {
-        shortUrl: `${process.env.NEXT_PUBLIC_BASE_URL+"/"+shortCode}`,
+        shortUrl: `${process.env.NEXT_PUBLIC_BASE_URL + "/" + shortCode}`,
         url: shortUrl,
         message: "URL shortened successfully",
       },
@@ -91,10 +91,7 @@ export async function POST(req: Request) {
     );
   } catch (error: unknown) {
     if (error instanceof Error) {
-      return NextResponse.json(
-        { error: error.message },
-        { status: 500 }
-      );
+      return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
     return NextResponse.json(

@@ -4,9 +4,10 @@ import QRCode from "qrcode";
 
 export async function GET(
   req: Request,
-  { params }: { params: Promise<{ shortCode: string }> }) {
+  { params }: { params: Promise<{ shortCode: string }> }
+) {
   try {
-    const  shortCode =  (await params).shortCode;
+    const shortCode = (await params).shortCode;
     const normalizedShortCode = shortCode.replace(/\/+$/, "").toLowerCase();
 
     const url = await prisma.url.findUnique({
@@ -21,8 +22,8 @@ export async function GET(
     }
 
     const qrCode = await QRCode.toDataURL(
-      `${process.env.NEXT_PUBLIC_BASE_URL+"/"+normalizedShortCode}`
-    ); 
+      `${process.env.NEXT_PUBLIC_BASE_URL + "/" + normalizedShortCode}`
+    );
     if (url) {
       await prisma.url.update({
         where: { shortCode: normalizedShortCode },
@@ -35,7 +36,7 @@ export async function GET(
       });
     }
     return NextResponse.json({ qrCode });
-  } catch  {
+  } catch {
     return NextResponse.json(
       { error: "Something went wrong" },
       { status: 500 }

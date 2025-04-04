@@ -8,7 +8,8 @@ import Loader from "../loader/Loader";
 import Link from "next/link";
 
 export default function ProfileForm() {
-  const { email, name, setName, loading, error, message, updateHandler } = useProfileForm();
+  const { email, name, setName, loading, error, message, updateHandler } =
+    useProfileForm();
 
   return (
     <form

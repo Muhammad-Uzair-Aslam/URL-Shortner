@@ -10,7 +10,9 @@ export default function Page() {
     <main className="min-h-screen  flex flex-col items-center justify-between relative overflow-hidden">
       <div className="z-10 mt-5">
         <ToastContainer />
-        <h1 className={`text-[25px] font-semibold mb-6 bg-gradient-to-r from-[#EB568E] to-[#144EE3] text-transparent bg-clip-text`}>
+        <h1
+          className={`text-[25px] font-semibold mb-6 bg-gradient-to-r from-lightOrange to-lightBlue text-transparent bg-clip-text`}
+        >
           Linkly
         </h1>
       </div>
