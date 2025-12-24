@@ -16,7 +16,7 @@
     "bcryptjs": "^3.0.2",
     "lucide-react": "^0.475.0",
     "mongodb": "^6.13.1",
-    "next": "15.1.7",
+    "next": "15.1.11",
     "next-auth": "^4.24.11",
     "nodemailer": "^6.10.0",
     "qrcode": "^1.5.4",
